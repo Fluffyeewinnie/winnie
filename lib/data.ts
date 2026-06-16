@@ -1,5 +1,4 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import moviesData from "@/lib/movies.json";
 
 export interface Movie {
   title: string;
@@ -16,16 +15,8 @@ export interface MovieData {
   movies: Movie[];
 }
 
-let cached: MovieData | null = null;
-
 export function getMovies(): MovieData {
-  if (cached) return cached;
-  const raw = readFileSync(
-    join(process.cwd(), "lib/movies.json"),
-    "utf-8",
-  );
-  cached = JSON.parse(raw) as MovieData;
-  return cached;
+  return moviesData as MovieData;
 }
 
 export function searchMovies(query: string): Movie[] {
